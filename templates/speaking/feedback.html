@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% block title %}Natijalar — SpeakPro{% endblock %}
+
+{% block content %}
+<div class="py-3 slide-up">
+    {% if feedback %}
+    <!-- Umumiy band -->
+    <div class="text-center mb-5">
+        <h2 class="mb-4">Natijalar</h2>
+        <div class="band-circle" style="--pct: {{ feedback.overall_band|floatformat:0 }}{{ feedback.overall_band|floatformat:0 }}">
+            <span class="band-num">{{ feedback.overall_band }}</span>
+        </div>
+        <div class="mt-2 text-secondary">Umumiy Band Score</div>
+        <span class="badge-part badge-{{ session.session_type }} mt-2 d-inline-block">
+            {{ session.get_session_type_display }}
+        </span>
+    </div>
+
+    <!-- Kriteriyalar -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="criteria-bar">
+                <div class="d-flex justify-content-between">
+                    <span class="criteria-name">Fluency & Coherence</span>
+                    <span class="criteria-score" style="color: var(--primary-light);">{{ feedback.fluency_coherence }}</span>
+                </div>
+                <div class="criteria-progress">
+                    <div class="criteria-progress-fill fluency" style="width: {% widthratio feedback.fluency_coherence 9 100 %}%"></div>
+                </div>
+                {% if feedback.fluency_comment %}
+                <p class="small text-secondary mt-2 mb-0">{{ feedback.fluency_comment }}</p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="criteria-bar">
+                <div class="d-flex justify-content-between">
+                    <span class="criteria-name">Lexical Resource</span>
+                    <span class="criteria-score" style="color: var(--accent);">{{ feedback.lexical_resource }}</span>
+                </div>
+                <div class="criteria-progress">
+                    <div class="criteria-progress-fill lexical" style="width: {% widthratio feedback.lexical_resource 9 100 %}%"></div>
+                </div>
+                {% if feedback.lexical_comment %}
+                <p class="small text-secondary mt-2 mb-0">{{ feedback.lexical_comment }}</p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="criteria-bar">
+                <div class="d-flex justify-content-between">
+                    <span class="criteria-name">Grammatical Range & Accuracy</span>
+                    <span class="criteria-score" style="color: var(--warning);">{{ feedback.grammatical_range }}</span>
+                </div>
+                <div class="criteria-progress">
+                    <div class="criteria-progress-fill grammar" style="width: {% widthratio feedback.grammatical_range 9 100 %}%"></div>
+                </div>
+                {% if feedback.grammar_comment %}
+                <p class="small text-secondary mt-2 mb-0">{{ feedback.grammar_comment }}</p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="criteria-bar">
+                <div class="d-flex justify-content-between">
+                    <span class="criteria-name">Pronunciation</span>
+                    <span class="criteria-score" style="color: var(--danger);">{{ feedback.pronunciation }}</span>
+                </div>
+                <div class="criteria-progress">
+                    <div class="criteria-progress-fill pronunciation" style="width: {% widthratio feedback.pronunciation 9 100 %}%"></div>
+                </div>
+                {% if feedback.pronunciation_comment %}
+                <p class="small text-secondary mt-2 mb-0">{{ feedback.pronunciation_comment }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Umumiy maslahat -->
+    {% if feedback.general_advice %}
+    <div class="glass-card-static mb-4">
+        <h5><i class="bi bi-lightbulb" style="color: var(--warning);"></i> Maslahat</h5>
+        <p class="mb-0">{{ feedback.general_advice }}</p>
+    </div>
+    {% endif %}
+
+    <!-- Javoblar (transcript) -->
+    {% if responses %}
+    <div class="glass-card-static mb-4">
+        <h5 class="mb-3"><i class="bi bi-chat-left-text"></i> Javoblar</h5>
+        {% for resp in responses %}
+        <div class="criteria-bar">
+            <div class="small text-secondary mb-1">{{ resp.question.text }}</div>
+            {% if resp.audio_file %}
+            <audio controls src="{{ resp.audio_file.url }}" class="w-100 mt-1" style="height: 36px;"></audio>
+            {% endif %}
+            {% if resp.transcript %}
+            <p class="small mt-2 mb-0">{{ resp.transcript|linebreaksbr }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% else %}
+    <div class="text-center py-5">
+        <div class="spinner mb-3"></div>
+        <h3>Tahlil qilinmoqda...</h3>
+        <p class="text-secondary">Bir necha soniya kuting</p>
+    </div>
+    {% endif %}
+
+    <!-- Actions -->
+    <div class="d-flex justify-content-center gap-3 mt-4">
+        <a href="{% url 'session_new' %}" class="btn btn-primary-glow">
+            <i class="bi bi-arrow-repeat"></i> Qayta mashq
+        </a>
+        <a href="{% url 'history' %}" class="btn btn-outline-glass">
+            <i class="bi bi-clock-history"></i> Tarix
+        </a>
+        <a href="{% url 'dashboard' %}" class="btn btn-outline-glass">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}

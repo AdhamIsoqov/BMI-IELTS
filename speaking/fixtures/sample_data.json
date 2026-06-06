@@ -1,0 +1,139 @@
+[
+  {
+    "model": "speaking.category",
+    "pk": 1,
+    "fields": {
+      "name": "Kundalik hayot",
+      "slug": "kundalik-hayot",
+      "icon": "💬",
+      "description": "Har kungi oddiy suhbatlar uchun mavzular",
+      "order": 1
+    }
+  },
+  {
+    "model": "speaking.category",
+    "pk": 2,
+    "fields": {
+      "name": "Ta'lim va ish",
+      "slug": "talim-va-ish",
+      "icon": "📚",
+      "description": "Ta'lim, ish va karyera mavzulari",
+      "order": 2
+    }
+  },
+  {
+    "model": "speaking.category",
+    "pk": 3,
+    "fields": {
+      "name": "Sayohat va joylar",
+      "slug": "sayohat-va-joylar",
+      "icon": "✈️",
+      "description": "Sayohat, mamlakatlar va joylar haqida",
+      "order": 3
+    }
+  },
+  {
+    "model": "speaking.topic",
+    "pk": 1,
+    "fields": {
+      "category": 1,
+      "title": "Bo'sh vaqt va hobbilar",
+      "slug": "bosh-vaqt-hobbilar",
+      "difficulty": "easy"
+    }
+  },
+  {
+    "model": "speaking.topic",
+    "pk": 2,
+    "fields": {
+      "category": 2,
+      "title": "O'qish va ta'lim tizimi",
+      "slug": "oqish-talim-tizimi",
+      "difficulty": "medium"
+    }
+  },
+  {
+    "model": "speaking.topic",
+    "pk": 3,
+    "fields": {
+      "category": 3,
+      "title": "Sevimli joy",
+      "slug": "sevimli-joy",
+      "difficulty": "medium"
+    }
+  },
+  {
+    "model": "speaking.question",
+    "pk": 1,
+    "fields": {"topic": 1, "text": "What do you enjoy doing in your free time?", "hint": "", "part_type": 1, "order": 1, "is_active": true}
+  },
+  {
+    "model": "speaking.question",
+    "pk": 2,
+    "fields": {"topic": 1, "text": "Do you prefer indoor or outdoor activities?", "hint": "", "part_type": 1, "order": 2, "is_active": true}
+  },
+  {
+    "model": "speaking.question",
+    "pk": 3,
+    "fields": {"topic": 1, "text": "Have your hobbies changed since you were a child?", "hint": "", "part_type": 1, "order": 3, "is_active": true}
+  },
+  {
+    "model": "speaking.question",
+    "pk": 4,
+    "fields": {"topic": 1, "text": "Do you like reading books? What kind?", "hint": "", "part_type": 1, "order": 4, "is_active": true}
+  },
+  {
+    "model": "speaking.question",
+    "pk": 5,
+    "fields": {"topic": 1, "text": "How often do you use social media?", "hint": "", "part_type": 1, "order": 5, "is_active": true}
+  },
+  {
+    "model": "speaking.question",
+    "pk": 6,
+    "fields": {"topic": 1, "text": "Do you prefer spending time alone or with others?", "hint": "", "part_type": 1, "order": 6, "is_active": true}
+  },
+  {
+    "model": "speaking.question",
+    "pk": 7,
+    "fields": {
+      "topic": 3,
+      "text": "Describe a place you have visited that you particularly liked.",
+      "hint": "You should say:\n• where it is\n• when you went there\n• what you did there\nand explain why you particularly liked it.",
+      "part_type": 2,
+      "order": 1,
+      "is_active": true
+    }
+  },
+  {
+    "model": "speaking.question",
+    "pk": 8,
+    "fields": {
+      "topic": 2,
+      "text": "Describe a teacher who has influenced you.",
+      "hint": "You should say:\n• who this teacher was\n• what subject they taught\n• what was special about them\nand explain how they influenced you.",
+      "part_type": 2,
+      "order": 2,
+      "is_active": true
+    }
+  },
+  {
+    "model": "speaking.question",
+    "pk": 9,
+    "fields": {"topic": 3, "text": "Do you think tourism is good for a country's economy?", "hint": "", "part_type": 3, "order": 1, "is_active": true}
+  },
+  {
+    "model": "speaking.question",
+    "pk": 10,
+    "fields": {"topic": 3, "text": "How has international travel changed in recent years?", "hint": "", "part_type": 3, "order": 2, "is_active": true}
+  },
+  {
+    "model": "speaking.question",
+    "pk": 11,
+    "fields": {"topic": 2, "text": "Is the education system in your country effective?", "hint": "", "part_type": 3, "order": 3, "is_active": true}
+  },
+  {
+    "model": "speaking.question",
+    "pk": 12,
+    "fields": {"topic": 2, "text": "Do you think online learning will replace traditional classrooms?", "hint": "", "part_type": 3, "order": 4, "is_active": true}
+  }
+]

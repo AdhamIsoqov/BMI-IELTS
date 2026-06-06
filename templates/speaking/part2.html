@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Part 2: Cue Card — SpeakPro{% endblock %}
+
+{% block content %}
+<div class="py-3 slide-up" id="part2App">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3><i class="bi bi-card-text"></i> Part 2: Long Turn</h3>
+        <div class="timer-display" id="mainTimer" style="font-size: 1.8rem;">01:00</div>
+    </div>
+
+    <!-- STATE 1: Tayyorgarlik -->
+    <div id="prepState">
+        <div class="cue-card mb-4">
+            <div class="cue-topic" id="cueTopic"></div>
+            <ul class="cue-points" id="cuePoints"></ul>
+        </div>
+
+        <div class="glass-card-static mb-4">
+            <label class="form-label"><i class="bi bi-pencil"></i> Eslatmalar (tayyorgarlik)</label>
+            <textarea class="notes-area" id="notesArea" placeholder="Eslatmalarni shu yerga yozing..."></textarea>
+        </div>
+
+        <div class="text-center">
+            <p class="text-secondary mb-2">Tayyorgarlik vaqti tugagach avtomatik boshlanadi</p>
+            <button class="btn btn-accent btn-lg" id="startSpeakBtn" onclick="startSpeaking()">
+                <i class="bi bi-mic-fill"></i> Gapirishni boshlash
+            </button>
+        </div>
+    </div>
+
+    <!-- STATE 2: Gapirish -->
+    <div id="speakState" style="display: none;">
+        <div class="cue-card dimmed mb-4">
+            <div class="cue-topic" id="cueTopicDimmed"></div>
+        </div>
+
+        <div class="text-center mb-4">
+            <button class="record-btn recording" id="recordBtn" onclick="stopSpeaking()">
+                <span class="inner"></span>
+            </button>
+            <div class="mt-2 text-secondary" id="speakStatus">Gapiring... Timer tugagach avtomatik to'xtaydi</div>
+        </div>
+
+        <div class="text-center">
+            <button class="btn btn-outline-glass" onclick="stopSpeaking()">
+                <i class="bi bi-stop-fill"></i> To'xtatish
+            </button>
+        </div>
+    </div>
+
+    <!-- STATE 3: Yakunlash -->
+    <div id="doneState" style="display: none;" class="text-center py-5">
+        <div class="mb-3" style="font-size: 3rem;">✅</div>
+        <h3>Part 2 yakunlandi!</h3>
+        <p class="text-secondary mb-4">Audio muvaffaqiyatli saqlandi</p>
+        <div class="d-flex justify-content-center gap-3">
+            {% if is_full_mock %}
+            <a href="{% url 'session_transition' session.id 3 %}" class="btn btn-primary-glow">
+                Part 3 ga o'tish <i class="bi bi-arrow-right"></i>
+            </a>
+            {% else %}
+            <a href="{% url 'session_complete' session.id %}" class="btn btn-accent">
+                <i class="bi bi-check-lg"></i> Natijalarni ko'rish
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    window.SESSION_CONFIG = {
+        sessionId:  {{ session.id }},
+        partNum:    2,
+        questions:  {{ questions_json|safe }},
+        isMock:     {{ is_full_mock|yesno:"true,false" }},
+        uploadUrl:  '{% url "session_upload" session.id %}',
+        csrf:       '{{ csrf_token }}',
+    };
+</script>
+<script src="{% static 'js/timer.js' %}"></script>
+<script src="{% static 'js/part2.js' %}"></script>
+{% endblock %}

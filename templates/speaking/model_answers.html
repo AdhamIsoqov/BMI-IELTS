@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Namunaviy javoblar — SpeakPro{% endblock %}
+
+{% block content %}
+<div class="py-3 slide-up">
+    <h2 class="mb-4"><i class="bi bi-star"></i> Namunaviy javoblar</h2>
+
+    <div class="d-flex gap-2 mb-4 flex-wrap">
+        <a href="{% url 'model_answers' %}" class="btn btn-outline-glass btn-sm {% if not part_filter %}selected{% endif %}">Barchasi</a>
+        <a href="?part=1" class="btn btn-outline-glass btn-sm {% if part_filter == '1' %}selected{% endif %}">Part 1</a>
+        <a href="?part=2" class="btn btn-outline-glass btn-sm {% if part_filter == '2' %}selected{% endif %}">Part 2</a>
+        <a href="?part=3" class="btn btn-outline-glass btn-sm {% if part_filter == '3' %}selected{% endif %}">Part 3</a>
+    </div>
+
+    <div class="row g-3">
+        {% for answer in answers %}
+        <div class="col-md-6">
+            <div class="glass-card h-100">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="badge-part badge-part{{ answer.question.part_type }}">Part {{ answer.question.part_type }}</span>
+                    <span class="fw-bold" style="color: var(--accent);">Band {{ answer.band_score }}</span>
+                </div>
+                <h6 class="mb-2">{{ answer.question.text }}</h6>
+                <p class="small text-secondary mb-2">{{ answer.text|truncatewords:50 }}</p>
+                {% if answer.audio_file %}
+                <audio controls src="{{ answer.audio_file.url }}" class="w-100" style="height: 36px;"></audio>
+                {% endif %}
+                {% if answer.notes %}
+                <div class="small mt-2" style="color: var(--warning);">
+                    <i class="bi bi-lightbulb"></i> {{ answer.notes }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <div class="mb-3" style="font-size: 3rem;">📝</div>
+            <h4>Hozircha namunaviy javoblar yo'q</h4>
+            <p class="text-secondary">Tez orada qo'shiladi!</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

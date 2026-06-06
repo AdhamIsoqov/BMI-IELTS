@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Part o'tish — SpeakPro{% endblock %}
+
+{% block content %}
+<div class="text-center py-5 slide-up">
+    <div class="mb-4" style="font-size: 4rem;">
+        {% if next_part == 2 %}🗂{% elif next_part == 3 %}🎯{% endif %}
+    </div>
+    <h2 class="mb-3">
+        Part {{ session.current_part }} yakunlandi!
+    </h2>
+    <p class="text-secondary mb-2">Keyingi bosqichga tayyorlaning</p>
+    <h3 class="mb-4">
+        {% if next_part == 2 %}
+            Part 2: Long Turn (Cue Card)
+        {% elif next_part == 3 %}
+            Part 3: Discussion
+        {% endif %}
+    </h3>
+    <div class="glass-card-static d-inline-block px-5 py-3 mb-4">
+        <div class="text-secondary small mb-1">Tayyor bo'lgach bosing</div>
+        <a href="{% url 'session_part' session.id next_part %}" class="btn btn-accent btn-lg">
+            <i class="bi bi-play-fill"></i> Boshlash
+        </a>
+    </div>
+</div>
+{% endblock %}

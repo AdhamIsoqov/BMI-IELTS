@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}SpeakPro — IELTS Speakingni AI bilan mashq qil{% endblock %}
+
+{% block footer %}{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero-section">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h1 class="hero-title slide-up">
+                IELTS Speakingni<br>
+                <span class="gradient-text">AI bilan mashq qil</span>
+            </h1>
+            <p class="hero-subtitle slide-up" style="animation-delay: 0.15s;">
+                Real imtihon formatida mashq qiling, sun'iy intellekt sizning javoblaringizni tahlil qilib, band score va batafsil maslahatlar beradi.
+            </p>
+            <div class="d-flex justify-content-center gap-3 slide-up" style="animation-delay: 0.3s;">
+                <a href="{% url 'accounts:register' %}" class="btn btn-primary-glow btn-lg px-5">
+                    <i class="bi bi-rocket-takeoff"></i> Bepul boshlash
+                </a>
+                <a href="{% url 'accounts:login' %}" class="btn btn-outline-glass btn-lg px-4">
+                    <i class="bi bi-box-arrow-in-right"></i> Kirish
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="py-5">
+    <div class="row g-4">
+        <div class="col-md-4 fade-in" style="animation-delay: 0.1s;">
+            <div class="feature-card h-100">
+                <div class="feature-icon">🎤</div>
+                <h5 class="feature-title">Real Speaking mashq</h5>
+                <p class="feature-desc">Part 1, 2, 3 formatida real imtihondek mashq qiling. Timer, cue card va barcha elementlar bor.</p>
+            </div>
+        </div>
+        <div class="col-md-4 fade-in" style="animation-delay: 0.2s;">
+            <div class="feature-card h-100">
+                <div class="feature-icon">🤖</div>
+                <h5 class="feature-title">AI Feedback</h5>
+                <p class="feature-desc">Sun'iy intellekt fluency, lug'at, grammatika va talaffuzingizni tahlil qiladi va band score beradi.</p>
+            </div>
+        </div>
+        <div class="col-md-4 fade-in" style="animation-delay: 0.3s;">
+            <div class="feature-card h-100">
+                <div class="feature-icon">📊</div>
+                <h5 class="feature-title">Progress tracking</h5>
+                <p class="feature-desc">Har bir mashqingizni kuzating, o'sishingizni grafiklarda ko'ring va maqsadga yaqinlashing.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="py-5">
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-value primary">500+</div>
+                <div class="stat-label">Savollar</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-value accent">3</div>
+                <div class="stat-label">Part turlari</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-value warning">AI</div>
+                <div class="stat-label">Band scoring</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-value primary">24/7</div>
+                <div class="stat-label">Mashq vaqti</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5 text-center">
+    <div class="glass-card-static">
+        <h2 class="mb-3">Tayyor bo'ling? <span class="gradient-text">Hoziroq boshlang!</span></h2>
+        <p class="text-secondary mb-4">Ro'yxatdan o'ting va birinchi mashqingizni bepul bajaring.</p>
+        <a href="{% url 'accounts:register' %}" class="btn btn-accent btn-lg px-5">
+            <i class="bi bi-play-fill"></i> Ro'yxatdan o'tish
+        </a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2026 SpeakPro — IELTS Speaking Practice Platform</p>
+    </div>
+</footer>
+{% endblock %}

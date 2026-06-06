@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Dashboard — SpeakPro{% endblock %}
+
+{% block content %}
+<div class="slide-up">
+    <!-- Salom -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">Salom, {{ user.username }}! 👋</h2>
+            <p class="text-secondary mb-0">Bugungi mashqingizni boshlang</p>
+        </div>
+        <a href="{% url 'session_new' %}" class="btn btn-primary-glow">
+            <i class="bi bi-plus-lg"></i> Yangi sessiya
+        </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-value primary">{{ avg_band }}</div>
+                <div class="stat-label">O'rtacha ball</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-value accent">{{ target_band }}</div>
+                <div class="stat-label">Maqsad</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-value warning">{{ total_sessions }}</div>
+                <div class="stat-label">Sessiyalar</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-value primary">{{ total_minutes }} min</div>
+                <div class="stat-label">Mashq vaqti</div>
+            </div>
+        </div>
+    </div>
+
+    {% if in_progress %}
+    <!-- Davom etayotgan -->
+    <div class="glass-card mb-4" style="border-color: var(--warning);">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="mb-1"><i class="bi bi-arrow-repeat" style="color: var(--warning);"></i> Davom etayotgan sessiya</h5>
+                <p class="text-secondary mb-0">{{ in_progress.get_session_type_display }} — {{ in_progress.created_at|date:"d.m.Y H:i" }}</p>
+            </div>
+            <a href="{% url 'session_part' in_progress.id in_progress.current_part %}" class="btn btn-accent">
+                <i class="bi bi-play-fill"></i> Davom ettirish
+            </a>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="row g-4">
+        <!-- Progress grafik -->
+        <div class="col-lg-7">
+            <div class="glass-card-static h-100">
+                <h5 class="mb-3"><i class="bi bi-graph-up"></i> Progress</h5>
+                <canvas id="progressChart" height="200"></canvas>
+            </div>
+        </div>
+
+        <!-- Oxirgi sessiyalar -->
+        <div class="col-lg-5">
+            <div class="glass-card-static h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0"><i class="bi bi-clock-history"></i> Oxirgi natijalar</h5>
+                    <a href="{% url 'history' %}" class="small">Barchasi →</a>
+                </div>
+                {% for session in recent_sessions %}
+                <a href="{% url 'session_feedback' session.id %}" class="session-row text-decoration-none">
+                    <span class="badge-part badge-{{ session.session_type }}">
+                        {{ session.get_session_type_display }}
+                    </span>
+                    <span class="flex-grow-1 small" style="color: var(--text-secondary);">
+                        {{ session.created_at|date:"d.m" }}
+                    </span>
+                    {% if session.feedback %}
+                    <span class="fw-bold" style="color: var(--accent);">{{ session.feedback.overall_band }}</span>
+                    {% endif %}
+                </a>
+                {% empty %}
+                <p class="text-secondary text-center py-4">Hali sessiya yo'q. Birinchisini boshlang!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script>
+    // dashboard.js uchun ma'lumot
+    window.CHART_DATA = {{ chart_data|safe }};
+</script>
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

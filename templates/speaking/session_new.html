@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}Yangi sessiya — SpeakPro{% endblock %}
+
+{% block content %}
+<div class="py-4 slide-up">
+    <div class="text-center mb-5">
+        <h2>Mashq turini tanlang</h2>
+        <p class="text-secondary">Qaysi partni mashq qilmoqchisiz?</p>
+    </div>
+
+    <form method="post" action="{% url 'session_create' %}" id="sessionForm">
+        {% csrf_token %}
+        <input type="hidden" name="session_type" id="sessionType" value="">
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-3 col-6">
+                <div class="part-option" onclick="selectPart('part1')" id="opt-part1">
+                    <div class="part-icon">💬</div>
+                    <div class="part-title">Part 1</div>
+                    <div class="part-desc">Introduction & Interview</div>
+                    <div class="part-duration"><i class="bi bi-clock"></i> 4-5 daqiqa</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="part-option" onclick="selectPart('part2')" id="opt-part2">
+                    <div class="part-icon">🗂</div>
+                    <div class="part-title">Part 2</div>
+                    <div class="part-desc">Long Turn (Cue Card)</div>
+                    <div class="part-duration"><i class="bi bi-clock"></i> 3-4 daqiqa</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="part-option" onclick="selectPart('part3')" id="opt-part3">
+                    <div class="part-icon">🎯</div>
+                    <div class="part-title">Part 3</div>
+                    <div class="part-desc">Discussion</div>
+                    <div class="part-duration"><i class="bi bi-clock"></i> 4-5 daqiqa</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="part-option" onclick="selectPart('full_mock')" id="opt-full_mock">
+                    <div class="part-icon">🏆</div>
+                    <div class="part-title">Full Mock</div>
+                    <div class="part-desc">Barcha partlar ketma-ket</div>
+                    <div class="part-duration"><i class="bi bi-clock"></i> 11-14 daqiqa</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <button type="submit" class="btn btn-primary-glow btn-lg px-5" id="startBtn" disabled>
+                <i class="bi bi-play-fill"></i> Boshlash
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function selectPart(type) {
+        document.getElementById('sessionType').value = type;
+        document.querySelectorAll('.part-option').forEach(el => el.classList.remove('selected'));
+        document.getElementById('opt-' + type).classList.add('selected');
+        document.getElementById('startBtn').disabled = false;
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% block title %}Tarix — SpeakPro{% endblock %}
+
+{% block content %}
+<div class="py-3 slide-up">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-clock-history"></i> Mashq tarixi</h2>
+        <a href="{% url 'session_new' %}" class="btn btn-primary-glow btn-sm">
+            <i class="bi bi-plus-lg"></i> Yangi mashq
+        </a>
+    </div>
+
+    <!-- Filtr -->
+    <div class="d-flex gap-2 mb-4 flex-wrap">
+        <a href="{% url 'history' %}" class="btn btn-outline-glass btn-sm {% if not part_filter %}selected{% endif %}">Barchasi</a>
+        <a href="?part=part1" class="btn btn-outline-glass btn-sm {% if part_filter == 'part1' %}selected{% endif %}">Part 1</a>
+        <a href="?part=part2" class="btn btn-outline-glass btn-sm {% if part_filter == 'part2' %}selected{% endif %}">Part 2</a>
+        <a href="?part=part3" class="btn btn-outline-glass btn-sm {% if part_filter == 'part3' %}selected{% endif %}">Part 3</a>
+        <a href="?part=full_mock" class="btn btn-outline-glass btn-sm {% if part_filter == 'full_mock' %}selected{% endif %}">Full Mock</a>
+    </div>
+
+    <!-- Sessiyalar Akkordeoni -->
+    <div class="accordion" id="historyAccordion">
+        {% for session in sessions %}
+        <div class="accordion-item glass-card-static mb-3 border-0 bg-transparent p-0">
+            <h2 class="accordion-header m-0" id="heading{{ session.id }}">
+                <button class="accordion-button collapsed session-row m-0 border-0 shadow-none w-100 text-start" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ session.id }}" aria-expanded="false" aria-controls="collapse{{ session.id }}" style="background: transparent;">
+                    <span class="badge-part badge-{{ session.session_type }} me-3">
+                        {{ session.get_session_type_display }}
+                    </span>
+                    <span class="flex-grow-1">
+                        <span class="d-block small" style="color: var(--text-primary);">
+                            {{ session.created_at|date:"d.m.Y — H:i" }}
+                        </span>
+                        {% if session.topic %}
+                        <span class="small text-secondary">{{ session.topic.title }}</span>
+                        {% endif %}
+                    </span>
+                    {% if session.feedback %}
+                    <div class="text-end me-3">
+                        <span class="fw-bold" style="font-size: 1.2rem; color: var(--accent);">{{ session.feedback.overall_band }}</span>
+                        <div class="small text-secondary d-none d-sm-block">
+                            F:{{ session.feedback.fluency_coherence }}
+                            L:{{ session.feedback.lexical_resource }}
+                            G:{{ session.feedback.grammatical_range }}
+                            P:{{ session.feedback.pronunciation }}
+                        </div>
+                    </div>
+                    {% endif %}
+                </button>
+            </h2>
+            <div id="collapse{{ session.id }}" class="accordion-collapse collapse" aria-labelledby="heading{{ session.id }}" data-bs-parent="#historyAccordion">
+                <div class="accordion-body p-4" style="background: rgba(0,0,0,0.2); border-radius: 0 0 var(--radius) var(--radius); border-top: 1px solid var(--border);">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="mb-0 text-secondary"><i class="bi bi-mic-fill"></i> Sizning javoblaringiz:</h6>
+                        <a href="{% url 'session_feedback' session.id %}" class="btn btn-outline-glass btn-sm">
+                            <i class="bi bi-bar-chart-fill"></i> To'liq tahlil
+                        </a>
+                    </div>
+                    
+                    <div class="row g-3">
+                    {% for resp in session.responses.all %}
+                        <div class="col-12">
+                            <div class="p-3 rounded" style="background: var(--bg-card); border: 1px solid var(--border);">
+                                <div class="fw-bold mb-2">{{ forloop.counter }}. {{ resp.question.text }}</div>
+                                {% if resp.audio_file %}
+                                <audio controls src="{{ resp.audio_file.url }}" class="w-100 custom-audio-player" style="height: 40px; border-radius: 20px; outline: none;"></audio>
+                                {% else %}
+                                <div class="text-secondary small mt-2"><i>Audio saqlanmagan</i></div>
+                                {% endif %}
+                                {% if resp.transcript %}
+                                <div class="mt-2 small" style="color: var(--text-muted);">
+                                    <i class="bi bi-quote"></i> {{ resp.transcript }}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="col-12">
+                            <p class="text-secondary small mb-0">Hech qanday javob qayd etilmagan.</p>
+                        </div>
+                    {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="text-center py-5">
+            <div class="mb-3" style="font-size: 3rem;">📭</div>
+            <h4>Hali sessiya yo'q</h4>
+            <p class="text-secondary">Birinchi mashqingizni boshlang!</p>
+            <a href="{% url 'session_new' %}" class="btn btn-accent">Boshlash</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+/* Accordion stilini tozalash */
+.accordion-button::after {
+    filter: invert(1);
+    opacity: 0.5;
+}
+.accordion-button:not(.collapsed) {
+    background-color: rgba(108, 99, 255, 0.05) !important;
+    color: var(--text-primary);
+    box-shadow: none;
+}
+.accordion-button:focus {
+    box-shadow: none;
+    border-color: rgba(0,0,0,0.125);
+}
+.custom-audio-player {
+    filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.3));
+}
+.custom-audio-player::-webkit-media-controls-panel {
+    background-color: var(--bg-secondary);
+}
+.custom-audio-player::-webkit-media-controls-current-time-display,
+.custom-audio-player::-webkit-media-controls-time-remaining-display {
+    color: var(--text-primary);
+}
+.custom-audio-player::-webkit-media-controls-play-button,
+.custom-audio-player::-webkit-media-controls-mute-button {
+    filter: invert(1);
+}
+</style>
+{% endblock %}

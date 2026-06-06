@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Profil — SpeakPro{% endblock %}
+{% block content %}
+<div class="row justify-content-center py-4">
+    <div class="col-md-7">
+        <div class="glass-card-static slide-up">
+            <h2 class="mb-4"><i class="bi bi-person-gear"></i> Profil sozlamalari</h2>
+            <form method="post" enctype="multipart/form-data" novalidate>
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                    <div class="form-text" style="color: var(--text-muted);">{{ field.help_text }}</div>
+                    {% endif %}
+                    {% if field.errors %}
+                    <div class="text-danger small mt-1">{{ field.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary-glow mt-2">
+                    <i class="bi bi-check-lg"></i> Saqlash
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

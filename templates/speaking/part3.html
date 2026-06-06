@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Part 3: Discussion — SpeakPro{% endblock %}
+
+{% block content %}
+<div class="py-3 slide-up" id="part3App">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3><i class="bi bi-people"></i> Part 3: Discussion</h3>
+        <div class="d-flex align-items-center gap-3">
+            <span class="badge-part badge-part3">Savol <span id="qCounter">1</span>/{{ questions|length }}</span>
+            <div class="timer-display" id="partTimer" style="font-size: 1.5rem;">05:00</div>
+        </div>
+    </div>
+
+    <div class="progress-steps" id="progressDots"></div>
+
+    <!-- Tayyorgarlik vaqti -->
+    <div class="text-center mb-3 fade-in" id="prepTimerDisplay" style="display: none;">
+        <div class="d-inline-block px-3 py-2 rounded-pill" style="background: rgba(255, 179, 71, 0.15); border: 1px solid var(--warning); color: var(--warning);">
+            <i class="bi bi-hourglass-split"></i> Tayyorlanish: <span id="prepTimerText" class="fw-bold" style="font-variant-numeric: tabular-nums;">01:00</span>
+        </div>
+        <div class="small text-secondary mt-2">O'ylab oling. Tayyor bo'lsangiz kutmasdan tugmani bosing.</div>
+    </div>
+
+    <div class="question-card mb-4">
+        <div class="question-text" id="questionText"></div>
+    </div>
+
+    <div class="text-center mb-4">
+        <div class="d-flex justify-content-center gap-3 mb-2" id="recordControls">
+            <button class="btn btn-primary-glow px-4" id="startRecordBtn" onclick="startRecording()">
+                <i class="bi bi-mic-fill"></i> Boshlash
+            </button>
+            <button class="btn btn-warning px-4" id="pauseRecordBtn" onclick="pauseRecording()" style="display: none;">
+                <i class="bi bi-pause-fill"></i> Pauza
+            </button>
+            <button class="btn btn-danger px-4" id="stopRecordBtn" onclick="stopRecording()" style="display: none;">
+                <i class="bi bi-stop-fill"></i> Yakunlash
+            </button>
+        </div>
+        <div class="mt-2 small text-secondary" id="recordStatus">Javob berish uchun Boshlash ni bosing</div>
+        <div class="timer-display mt-2" id="recordTimer" style="font-size: 1.2rem; display: none;">00:00</div>
+    </div>
+
+    <div class="d-flex justify-content-center">
+        <button class="btn btn-primary-glow" id="nextBtn" onclick="nextQuestion()" disabled>
+            Keyingi <i class="bi bi-arrow-right"></i>
+        </button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    window.SESSION_CONFIG = {
+        sessionId:    {{ session.id }},
+        partNum:      3,
+        questions:    {{ questions_json|safe }},
+        isMock:       {{ is_full_mock|yesno:"true,false" }},
+        uploadUrl:    '{% url "session_upload" session.id %}',
+        csrf:         '{{ csrf_token }}',
+        partDuration: 300,
+        maxRecord:    120,
+    };
+</script>
+<script src="{% static 'js/recorder.js' %}"></script>
+<script src="{% static 'js/timer.js' %}"></script>
+<script src="{% static 'js/session.js' %}"></script>
+{% endblock %}
