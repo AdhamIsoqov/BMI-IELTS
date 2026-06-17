@@ -25,6 +25,8 @@ class SpeakRecorder {
         this.autoNextInt     = null;
         this.prepTimerInt    = null;
         this.prepTime        = 60;
+        this.recognition     = null;
+        this.transcriptText  = "";
     }
 
     /* ===== Tayyorgarlik timeri ===== */
@@ -72,6 +74,30 @@ class SpeakRecorder {
             this.isPaused    = false;
             this._showRecordingUI();
 
+            // Web Speech API: Speech Recognition
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (SpeechRecognition) {
+                this.recognition = new SpeechRecognition();
+                this.recognition.continuous = true;
+                this.recognition.interimResults = false;
+                this.recognition.lang = 'en-US';
+                this.transcriptText = "";
+
+                this.recognition.onresult = (event) => {
+                    for (let i = event.resultIndex; i < event.results.length; ++i) {
+                        if (event.results[i].isFinal) {
+                            this.transcriptText += event.results[i][0].transcript + ' ';
+                        }
+                    }
+                };
+
+                this.recognition.onerror = (event) => {
+                    console.error("Speech recognition error:", event.error);
+                };
+
+                this.recognition.start();
+            }
+
             if (this.recordTime === 0) {
                 this.recordTimerInt = setInterval(() => {
                     if (!this.isPaused) {
@@ -103,6 +129,9 @@ class SpeakRecorder {
             if (statusEl) {
                 statusEl.innerHTML = '<span class="text-warning"><i class="bi bi-pause-circle"></i> Pauza qilingan</span>';
             }
+            if (this.recognition) {
+                try { this.recognition.stop(); } catch(e) {}
+            }
         } else if (this.mediaRecorder.state === 'paused') {
             this.mediaRecorder.resume();
             this.isPaused = false;
@@ -112,6 +141,9 @@ class SpeakRecorder {
             }
             if (statusEl) {
                 statusEl.innerHTML = '<span class="text-danger"><i class="bi bi-record-circle"></i> Yozilmoqda...</span>';
+            }
+            if (this.recognition) {
+                try { this.recognition.start(); } catch(e) {}
             }
         }
     }
@@ -124,6 +156,10 @@ class SpeakRecorder {
             this.isRecording = false;
             this.isPaused    = false;
             clearInterval(this.recordTimerInt);
+
+            if (this.recognition) {
+                try { this.recognition.stop(); } catch(e) {}
+            }
 
             const pauseBtn = document.getElementById('pauseRecordBtn');
             const stopBtn  = document.getElementById('stopRecordBtn');
@@ -146,6 +182,7 @@ class SpeakRecorder {
         fd.append('question_text', q.text);
         fd.append('part_type',     this.partNum);
         fd.append('duration',      this.recordTime);
+        fd.append('transcript',    this.transcriptText.trim());
 
         const statusEl  = document.getElementById('recordStatus');
         const timerEl   = document.getElementById('recordTimer');

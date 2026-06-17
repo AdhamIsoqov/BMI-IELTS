@@ -205,11 +205,14 @@ def session_upload(request, id):
                 except ValueError:
                     duration_val = 0.0
 
+                transcript_text = request.POST.get('transcript', '').strip()
+
                 response = SessionResponse.objects.create(
                     session=session,
                     question=question,
                     audio_file=audio_file,
                     duration_seconds=duration_val,
+                    transcript=transcript_text,
                 )
 
             return JsonResponse({

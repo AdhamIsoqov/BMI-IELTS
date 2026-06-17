@@ -158,7 +158,7 @@ def generate_ai_feedback(session) -> None:
         try:
             import google.generativeai as genai
             genai.configure(api_key=gemini_api_key)
-            model = genai.GenerativeModel('gemini-1.5-flash')
+            model = genai.GenerativeModel('gemini-2.5-flash')
 
             for idx, resp in enumerate(responses):
                 if not resp.transcript and resp.audio_file:
@@ -297,7 +297,7 @@ def generate_ai_feedback(session) -> None:
         try:
             import google.generativeai as genai
             genai.configure(api_key=gemini_api_key)
-            model = genai.GenerativeModel('gemini-1.5-flash')
+            model = genai.GenerativeModel('gemini-2.5-flash')
             prompt = FEEDBACK_PROMPT.format(part_type=session.session_type)
             contents = [prompt]
             uploaded = []

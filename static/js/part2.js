@@ -15,6 +15,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let timerInterval   = null;
     let mediaRecorder   = null;
     let audioChunks     = [];
+    let transcriptText  = "";
+    let recognition     = null;
 
     // ─── Cue card matnini ko'rsatish ───
     const cueTopicEl       = document.getElementById('cueTopic');
@@ -85,6 +87,30 @@ document.addEventListener('DOMContentLoaded', () => {
                 uploadAudio();
             };
             mediaRecorder.start();
+
+            // Speech Recognition boshlash
+            transcriptText = "";
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (SpeechRecognition) {
+                recognition = new SpeechRecognition();
+                recognition.continuous = true;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+
+                recognition.onresult = (event) => {
+                    for (let i = event.resultIndex; i < event.results.length; ++i) {
+                        if (event.results[i].isFinal) {
+                            transcriptText += event.results[i][0].transcript + ' ';
+                        }
+                    }
+                };
+
+                recognition.onerror = (event) => {
+                    console.error("Speech recognition error in Part 2:", event.error);
+                };
+
+                recognition.start();
+            }
         } catch (e) {
             alert('Mikrofonga ruxsat bering! Brauzer sozlamalarini tekshiring.');
         }
@@ -95,6 +121,9 @@ document.addEventListener('DOMContentLoaded', () => {
         clearInterval(timerInterval);
         if (mediaRecorder && mediaRecorder.state !== 'inactive') {
             mediaRecorder.stop();
+        }
+        if (recognition) {
+            try { recognition.stop(); } catch(e) {}
         }
         const speakStatusEl = document.getElementById('speakStatus');
         if (speakStatusEl) speakStatusEl.textContent = 'Yuklanmoqda...';
@@ -109,6 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
         fd.append('question_text', question.text);
         fd.append('part_type',     2);
         fd.append('duration',      120 - speakTimeLeft);
+        fd.append('transcript',    transcriptText.trim());
 
         try {
             await fetch(cfg.uploadUrl, {
